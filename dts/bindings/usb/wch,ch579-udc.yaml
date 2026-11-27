@@ -1,0 +1,15 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: WCH CH579 USB full-speed device controller
+
+compatible: "wch,ch579-udc"
+
+include: usb-controller.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true

@@ -1,0 +1,14 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: WCH CH579 code flash
+
+compatible: "wch,ch579-flash"
+
+include: soc-nv-flash.yaml
+
+properties:
+  erase-value:
+    type: int
+    default: 255
+    description: Value of each byte in an erased flash region.
