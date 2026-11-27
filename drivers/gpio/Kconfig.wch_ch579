@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config GPIO_WCH_CH579
+	bool "WCH CH579 GPIO driver"
+	default y
+	depends on DT_HAS_WCH_CH579_GPIO_ENABLED
+	help
+	  Enable the GPIO driver for the WCH CH579 (CH579) family. Pin
+	  interrupts are not supported yet.
