@@ -1,0 +1,68 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <wch/ch579/ch579.dtsi>
+#include "ch579m_evt-pinctrl.dtsi"
+
+/ {
+	model = "WCH CH579M EVT board";
+	compatible = "wch,ch579m-evt", "wch,ch579";
+
+	chosen {
+		zephyr,console = &uart1;
+		zephyr,shell-uart = &uart1;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+	};
+};
+
+&gpioa {
+	status = "okay";
+};
+
+&gpiob {
+	status = "okay";
+};
+
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		boot_partition: partition@0 {
+			label = "mcuboot";
+			reg = <0x00000000 DT_SIZE_K(64)>;
+		};
+
+		slot0_partition: partition@10000 {
+			label = "image-0";
+			reg = <0x00010000 0x00017400>;
+		};
+
+		slot1_partition: partition@27400 {
+			label = "image-1";
+			reg = <0x00027400 0x00017400>;
+		};
+	};
+};
+
+&watchdog0 {
+	status = "okay";
+};
+
+&zephyr_udc0 {
+	status = "okay";
+};
+
+/* PA8/PA9: also the ISP serial download channel of the board */
+&uart1 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart1_default>;
+	pinctrl-names = "default";
+};
