@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config HWINFO_WCH_CH579
+	bool "WCH CH579 hwinfo driver"
+	default y
+	depends on SOC_CH579
+	select HWINFO_HAS_DRIVER
+	help
+	  Enable the device ID of the WCH CH579, the 48 bit MAC address that the chip keeps in its
+	  configuration area.

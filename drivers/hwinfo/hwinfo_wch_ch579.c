@@ -1,0 +1,24 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <string.h>
+
+#include <zephyr/drivers/hwinfo.h>
+#include <zephyr/sys/sys_io.h>
+
+/* The vendor GetMACAddress() reads the 6 byte MAC address, little endian, from here */
+#define CH579_ROM_MAC_ADDR 0x00040608UL
+#define CH579_DEVICE_ID_LEN 6U
+
+ssize_t z_impl_hwinfo_get_device_id(uint8_t *buffer, size_t length)
+{
+	size_t len = MIN(length, CH579_DEVICE_ID_LEN);
+
+	for (size_t i = 0U; i < len; i++) {
+		buffer[i] = sys_read8(CH579_ROM_MAC_ADDR + i);
+	}
+
+	return len;
+}

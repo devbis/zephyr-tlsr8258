@@ -61,4 +61,5 @@ zephyr_library_sources_ifdef(CONFIG_HWINFO_SILABS_S3 hwinfo_silabs_series3.c)
 zephyr_library_sources_ifdef(CONFIG_HWINFO_SMARTBOND hwinfo_smartbond.c)
 zephyr_library_sources_ifdef(CONFIG_HWINFO_STM32 hwinfo_stm32.c)
 zephyr_library_sources_ifdef(CONFIG_HWINFO_WCH hwinfo_wch.c)
+zephyr_library_sources_ifdef(CONFIG_HWINFO_WCH_CH579 hwinfo_wch_ch579.c)
 # zephyr-keep-sorted-stop

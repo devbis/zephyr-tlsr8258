@@ -57,6 +57,7 @@ rsource "Kconfig.silabs"
 rsource "Kconfig.smartbond"
 rsource "Kconfig.stm32"
 rsource "Kconfig.wch"
+rsource "Kconfig.wch_ch579"
 # zephyr-keep-sorted-stop
 
 endif
