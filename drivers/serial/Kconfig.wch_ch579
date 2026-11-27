@@ -1,0 +1,12 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config UART_WCH_CH579
+	bool "WCH CH579 UART driver"
+	default y
+	depends on DT_HAS_WCH_CH579_UART_ENABLED
+	select SERIAL_HAS_DRIVER
+	select SERIAL_SUPPORT_INTERRUPT
+	select PINCTRL
+	help
+	  Enable the UART driver for the WCH CH579 (CH579) family.
