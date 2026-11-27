@@ -5,6 +5,7 @@
 
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
+#include <zephyr/sys/reboot.h>
 #include <zephyr/sys/sys_io.h>
 #include <zephyr/sys/util.h>
 
@@ -13,7 +14,9 @@
 #define CH579_HFCK_PWR_CTRL    (CH579_SYS_BASE + 0x0aUL) /* 8 bit, safe access */
 #define CH579_SAFE_ACCESS_SIG  (CH579_SYS_BASE + 0x40UL) /* 8 bit */
 #define CH579_CFG_FLASH        (CH579_SYS_BASE + 0x4aUL) /* 8 bit, safe access */
+#define CH579_RST_WDOG_CTRL    (CH579_SYS_BASE + 0x46UL) /* 8 bit, safe access */
 
+#define CH579_SOFTWARE_RESET   BIT(0)
 #define CH579_SAFE_SIG1        0x57U
 #define CH579_SAFE_SIG2        0xa8U
 #define CH579_CFG_FLASH_X_MASK 0x0fU
@@ -73,3 +76,17 @@ void soc_early_init_hook(void)
 	ch579_safe_write32(CH579_SYS_BASE + 0x48UL,
 			  sys_read32(CH579_SYS_BASE + 0x48UL) | BIT(2));
 }
+
+#ifdef CONFIG_REBOOT
+void sys_arch_reboot(int type)
+{
+	ARG_UNUSED(type);
+
+	/* Global software reset, the same way as the vendor SYS_ResetExecute() */
+	ch579_safe_write8(CH579_RST_WDOG_CTRL,
+			  sys_read8(CH579_RST_WDOG_CTRL) | CH579_SOFTWARE_RESET);
+
+	for (;;) {
+	}
+}
+#endif
