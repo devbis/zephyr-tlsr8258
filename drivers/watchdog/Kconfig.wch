@@ -8,3 +8,11 @@ config WDT_IWDG_WCH
 	help
 	  Enable the Independent Watchdog (IWDG) driver. Tested on the
 	  CH32V003 and CH32V208.
+
+config WDT_WCH_CH579
+	bool "WCH CH579 watchdog driver"
+	default y
+	depends on DT_HAS_WCH_CH579_WDT_ENABLED
+	select HAS_WDT_NO_CALLBACKS
+	help
+	  Enable the reset-only watchdog driver for WCH CH579 Cortex-M0 SoCs.
