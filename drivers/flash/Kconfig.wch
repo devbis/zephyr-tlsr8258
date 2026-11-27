@@ -10,3 +10,13 @@ config FLASH_SOC_CH32V
 	select FLASH_HAS_EXPLICIT_ERASE
 	help
 	  Enable the WCH CH32V series on-chip flash driver.
+
+config FLASH_WCH_CH579
+	bool "WCH CH579 flash driver"
+	default y
+	depends on DT_HAS_WCH_CH579_FLASH_CONTROLLER_ENABLED
+	select FLASH_HAS_DRIVER_ENABLED
+	select FLASH_HAS_PAGE_LAYOUT
+	select FLASH_HAS_EXPLICIT_ERASE
+	help
+	  Enable the WCH CH579 on-chip flash driver.
