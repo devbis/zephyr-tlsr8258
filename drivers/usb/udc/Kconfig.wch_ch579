@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config UDC_WCH_CH579
+	bool "WCH CH579 USB device controller"
+	default y
+	depends on DT_HAS_WCH_CH579_UDC_ENABLED
+	help
+	  Enable the full-speed USB device controller driver for WCH CH579 SoCs.
