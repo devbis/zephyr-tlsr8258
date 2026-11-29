@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: WCH CH579 2.4 GHz radio used as an IEEE 802.15.4 transceiver
+
+compatible: "wch,ch579-ieee802154"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
