@@ -1,0 +1,140 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <silabs/xg21/efr32mg21a020f1024im32.dtsi>
+#include <silabs/xg21/clock-hfrcodpll.dtsi>
+#include "zb_gw04-pinctrl.dtsi"
+
+/ {
+	model = "ZB-GW04 Zigbee USB coordinator";
+	compatible = "others,zb-gw04", "silabs,efr32mg21";
+
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,console = &usart0;
+		zephyr,flash = &flash0;
+		zephyr,ieee802154 = &ieee802154;
+		zephyr,openthread-counter = &protimer;
+		zephyr,shell-uart = &usart0;
+		zephyr,sram = &sram0;
+		zephyr,uart-pipe = &usart0;
+		zigbee,ncp-uart = &usart0;
+	};
+};
+
+/* The board has no 32.768 kHz crystal: the low-frequency domain runs from the LFRCO. */
+&em23grpaclk {
+	clocks = <&lfrco>;
+};
+
+&em4grpaclk {
+	clocks = <&lfrco>;
+};
+
+&prortcclk {
+	clocks = <&lfrco>;
+};
+
+&rtccclk {
+	clocks = <&lfrco>;
+};
+
+&wdog0clk {
+	clocks = <&lfrco>;
+};
+
+&wdog1clk {
+	clocks = <&lfrco>;
+};
+
+&hfxo {
+	ctune = <129>;
+	precision = <50>;
+	status = "okay";
+};
+
+&sram0 {
+	reg = <0x20000000 DT_SIZE_K(64)>;
+};
+
+&usart0 {
+	current-speed = <115200>;
+	pinctrl-0 = <&usart0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&rtcc0 {
+	prescaler = <1>;
+	status = "okay";
+};
+
+&gpio {
+	status = "okay";
+};
+
+&gpioa {
+	status = "okay";
+};
+
+&gpiob {
+	status = "okay";
+};
+
+&gpioc {
+	status = "okay";
+};
+
+&gpiod {
+	status = "okay";
+};
+
+&wdog0 {
+	status = "okay";
+};
+
+&se {
+	status = "okay";
+};
+
+/* A coordinator never sleeps, so the radio needs no sleep-clock accuracy. */
+&ieee802154 {
+	status = "okay";
+	hfxo = <&hfxo>;
+};
+
+&protimer {
+	status = "okay";
+};
+
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* Gecko Bootloader */
+		boot_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x0 DT_SIZE_K(16)>;
+			label = "bootloader";
+			read-only;
+		};
+
+		slot0_partition: partition@4000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x4000 DT_SIZE_K(500)>;
+			label = "image-0";
+		};
+
+		storage_partition: partition@a8000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0xa8000 DT_SIZE_K(32)>;
+			label = "storage";
+		};
+	};
+};

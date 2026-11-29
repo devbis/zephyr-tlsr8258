@@ -1,0 +1,6 @@
+board:
+  name: zb_gw04
+  full_name: ZB-GW04 Zigbee USB coordinator
+  vendor: others
+  socs:
+  - name: efr32mg21a020f1024im32

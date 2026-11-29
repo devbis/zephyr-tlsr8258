@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_ZB_GW04
+
+config FPU
+	default y if SOC_GECKO_USE_RAIL
+
+endif # BOARD_ZB_GW04
