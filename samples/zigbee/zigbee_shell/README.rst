@@ -17,7 +17,8 @@ router, which also accepts children. ``coordinator_znp.conf`` builds a
 coordinator that a Z-Stack host (Zigbee2MQTT with ``adapter: zstack``, or ZHA)
 drives over the UART that the board overlay names as ``zigbee,ncp-uart``; the
 ESP32-C6 overlay uses its USB serial/JTAG port. The host forms the network, so
-the node does not start commissioning on its own.
+the node does not start commissioning on its own. On ``zb_gw04`` add
+``coordinator_znp_zb_gw04.conf``, which receives the host UART in the interrupt.
 
 ``on_off.conf`` adds the On/Off cluster server on endpoint 1 and drives the ``led0`` alias
 (tested to build on ``tlsr8258_tb03f`` only). ``ota.conf`` adds the OTA client, see the
@@ -29,7 +30,7 @@ Requirements
 A board with an IEEE 802.15.4 radio supported by the Zigbee platform layer,
 for example ``tlsr8258_tb03f``, ``nrf52840dk/nrf52840``,
 ``esp32c6_devkitc/esp32c6/hpcore``, ``esp32h2_devkitm/esp32h2`` or
-``slwrb4180a`` (EFR32MG21) or ``weact_stm32wb55_core`` (see below), and a Zigbee
+``zb_gw04`` or ``slwrb4180a`` (EFR32MG21) or ``weact_stm32wb55_core`` (see below), and a Zigbee
 coordinator with permit join open.
 The ESP32-C6 and ESP32-H2 board configurations scan channel 11.
 

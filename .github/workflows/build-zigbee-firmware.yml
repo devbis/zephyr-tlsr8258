@@ -82,17 +82,17 @@ jobs:
             role_symbol: CONFIG_ZIGBEE_COORDINATOR
             toolchain_variant: gnuarmemb
           - soc: efr32mg21
-            board: slwrb4180a
+            board: zb_gw04
             role: router
             role_symbol: CONFIG_ZIGBEE_ROUTER
             toolchain_variant: gnuarmemb
           - soc: efr32mg21
-            board: slwrb4180a
+            board: zb_gw04
             role: end-device
             role_symbol: CONFIG_ZIGBEE_ED
             toolchain_variant: gnuarmemb
           - soc: efr32mg21
-            board: slwrb4180a
+            board: zb_gw04
             role: coordinator
             role_symbol: CONFIG_ZIGBEE_COORDINATOR
             toolchain_variant: gnuarmemb
@@ -406,11 +406,11 @@ jobs:
                   "-DEXTRA_CONF_FILE=coordinator_znp.conf;coordinator_znp_ecb02c.conf"
                   "-DEXTRA_DTC_OVERLAY_FILE=$ZEPHYR_BASE/samples/zigbee/zigbee_shell/coordinator_znp_ecb02c.overlay"
                 )
+              elif [[ "$SOC" == efr32mg21 ]]; then
+                # The host talks to USART0, the CH340 USB-UART of the stick.
+                cmake_args+=("-DEXTRA_CONF_FILE=coordinator_znp.conf;coordinator_znp_zb_gw04.conf")
               else
                 cmake_args+=(-DEXTRA_CONF_FILE=coordinator_znp.conf)
-              fi
-              if [[ "$SOC" == efr32mg21 ]]; then
-                cmake_args+=("-DEXTRA_DTC_OVERLAY_FILE=$ZEPHYR_BASE/samples/zigbee/zigbee_shell/coordinator_znp_slwrb4180a.overlay")
               fi
               if [[ "$SOC" == bl702 ]]; then
                 cmake_args+=("-DEXTRA_DTC_OVERLAY_FILE=$ZEPHYR_BASE/samples/zigbee/zigbee_shell/coordinator_znp_dt_xt_zb1_devkit.overlay")
@@ -734,7 +734,7 @@ jobs:
 
           The release contains router, end-device, and coordinator images for TLSR8258,
           nRF52840, ESP32-C6, ESP32-H2, and BL702 (dt_xt_zb1_devkit), and router, end-device,
-          and coordinator images for EFR32MG21 (slwrb4180a), STM32WBA55 (nucleo_wba55cg) and
+          and coordinator images for EFR32MG21 (zb_gw04, a GBL image at 0x4000 for the Gecko Bootloader), STM32WBA55 (nucleo_wba55cg) and
           Ai-Thinker PB-03F (PHY62x2).
           The release also has router, end-device, and coordinator images for the WeAct
           STM32WB55 core board (weact_stm32wb55_core). \`stm32wb55-<role>.bin\` is MCUboot
