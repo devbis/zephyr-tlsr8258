@@ -7,5 +7,5 @@ config HWINFO_WCH_CH579
 	depends on SOC_CH579
 	select HWINFO_HAS_DRIVER
 	help
-	  Enable the device ID of the WCH CH579, the 48 bit MAC address that the chip keeps in its
+	  Enable the device ID of the WCH CH579, the 64 bit unique ID that the chip keeps in its
 	  configuration area.
