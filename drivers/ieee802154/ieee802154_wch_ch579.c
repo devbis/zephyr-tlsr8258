@@ -11,7 +11,7 @@
  * 250 kbit/s. The FCS, the frame validation, the address filter and the acknowledgments
  * are done here, the last from the interrupt.
  *
- * Not implemented: CCA, hardware CSMA-CA, energy scan, TX power control, timed TX/RX.
+ * Not implemented: hardware CSMA-CA, energy scan, TX power control, timed TX/RX.
  */
 
 #define DT_DRV_COMPAT wch_ch579_ieee802154
@@ -61,6 +61,16 @@ LOG_MODULE_REGISTER(ieee802154_wch_ch579, CONFIG_IEEE802154_DRIVER_LOG_LEVEL);
  */
 #define CH579_BB_ACCESS_ADDR 0x8e89bed6U
 #define CH579_BB_CRC_INIT    0x555555U
+
+/* Bit 7 of BB+0x38 is set while the receiver sees a signal on the channel (found by sampling the
+ * baseband registers with and without traffic). A CCA window is 8 symbols.
+ */
+#define CH579_BB_CARRIER_REG 0x38U
+#define CH579_BB_CARRIER     BIT(7)
+#define CH579_CCA_WINDOW_US  128U
+#define CH579_CCA_STEP_US    2U
+/* The bit also flickers for single samples on noise, a few samples in a window mean a signal */
+#define CH579_CCA_MIN_HITS   8U
 
 /* Waits of the switch between receiving and transmitting. An acknowledgment has to be on the air
  * within a few hundred microseconds of the end of the frame it answers.
@@ -456,9 +466,31 @@ static enum ieee802154_hw_caps ch579_get_capabilities(const struct device *dev)
 
 static int ch579_cca(const struct device *dev)
 {
-	ARG_UNUSED(dev);
+	struct ch579_data *data = dev->data;
+	uint32_t hits = 0U;
+	int ret = 0;
 
-	return -ENOTSUP;
+	k_mutex_lock(&data->lock, K_FOREVER);
+
+	if (!data->started) {
+		k_mutex_unlock(&data->lock);
+		return -ENETDOWN;
+	}
+
+	/* The receiver runs while the radio is started, the channel is busy if it sees a signal */
+	for (uint32_t t = 0U; t < CH579_CCA_WINDOW_US; t += CH579_CCA_STEP_US) {
+		if ((reg_read(CH579_BB + CH579_BB_CARRIER_REG) & CH579_BB_CARRIER) != 0U) {
+			hits++;
+		}
+		k_busy_wait(CH579_CCA_STEP_US);
+	}
+	if (hits >= CH579_CCA_MIN_HITS) {
+		ret = -EBUSY;
+	}
+
+	k_mutex_unlock(&data->lock);
+
+	return ret;
 }
 
 static int ch579_set_channel(const struct device *dev, uint16_t channel)
