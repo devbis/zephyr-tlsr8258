@@ -69,6 +69,8 @@ zephyr_library_sources_ifdef(CONFIG_IEEE802154_TELINK_TLSR8258
   ieee802154_tlsr8258_tx_irq.c
 )
 zephyr_library_sources_ifdef(CONFIG_IEEE802154_UPIPE ieee802154_uart_pipe.c)
+zephyr_library_sources_ifdef(CONFIG_IEEE802154_WCH_CH579 ieee802154_wch_ch579.c)
+zephyr_library_sources_ifdef(CONFIG_IEEE802154_WCH_CH579 ieee802154_wch_ch579_rf.c)
 # zephyr-keep-sorted-stop
 
 if(CONFIG_IEEE802154_NATIVE_SIM_SOCKET)

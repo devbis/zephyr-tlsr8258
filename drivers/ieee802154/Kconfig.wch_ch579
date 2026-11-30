@@ -1,0 +1,20 @@
+# WCH CH579 IEEE 802.15.4 configuration options
+
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig IEEE802154_WCH_CH579
+	bool "WCH CH579 IEEE 802.15.4 Driver"
+	default y
+	depends on DT_HAS_WCH_CH579_IEEE802154_ENABLED
+	select HWINFO
+
+if IEEE802154_WCH_CH579
+
+config IEEE802154_WCH_CH579_INIT_PRIO
+	int "WCH CH579 IEEE 802.15.4 initialization priority"
+	default 80
+	help
+	  Set the initialization priority number. Do not mess with it unless
+	  you know what you are doing.
+
+endif # IEEE802154_WCH_CH579

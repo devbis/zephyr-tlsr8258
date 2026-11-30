@@ -90,6 +90,7 @@ source "drivers/ieee802154/Kconfig.stm32wba"
 source "drivers/ieee802154/Kconfig.tlsr8258"
 source "drivers/ieee802154/Kconfig.tlsr8269"
 source "drivers/ieee802154/Kconfig.uart_pipe"
+source "drivers/ieee802154/Kconfig.wch_ch579"
 # zephyr-keep-sorted-stop
 
 config IEEE802154_CSL_ENDPOINT
