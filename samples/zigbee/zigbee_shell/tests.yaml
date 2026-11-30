@@ -7,6 +7,7 @@ common:
   build_only: true
   platform_allow:
     - tlsr8258_tb03f
+    - ch579m_evt
     - nrf52840dk/nrf52840
     - esp32c6_devkitc/esp32c6/hpcore
     - esp32h2_devkitm/esp32h2

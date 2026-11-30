@@ -1,0 +1,41 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * One application slot that MCUboot starts, followed by the Zigbee NV area at the end of the
+ * flash. The shell is on the USB CDC ACM port.
+ */
+/ {
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,shell-uart = &cdc_acm_uart0;
+		zephyr,ieee802154 = &ieee802154;
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&ieee802154 {
+	status = "okay";
+};
+
+/delete-node/ &slot1_partition;
+
+&slot0_partition {
+	reg = <0x00010000 0x0002c800>;
+};
+
+&flash0 {
+	partitions {
+		zigbee_nv_partition: partition@3c800 {
+			label = "zigbee-nv";
+			reg = <0x0003c800 0x00002000>;
+		};
+	};
+};
